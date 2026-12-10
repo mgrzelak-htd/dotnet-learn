@@ -14,18 +14,18 @@ public sealed class InMemoryTodoRepository : ITodoRepository
     public Task<Todo?> GetByIdAsync(int id, CancellationToken cancellationToken = default) =>
         Task.FromResult(_todos.GetValueOrDefault(id));
 
-    public Task<Todo> CreateAsync(TodoCreate todoCreate, CancellationToken cancellationToken = default)
+    public Task<Todo> CreateAsync(string title, bool completed, CancellationToken cancellationToken = default)
     {
-        var todo = new Todo(Interlocked.Increment(ref _lastId), todoCreate.Title, todoCreate.Completed);
+        var todo = new Todo(Interlocked.Increment(ref _lastId), title, completed);
         _todos[todo.Id] = todo;
         return Task.FromResult(todo);
     }
 
-    public Task<Todo?> UpdateAsync(int id, TodoUpdate todoUpdate, CancellationToken cancellationToken = default)
+    public Task<Todo?> UpdateAsync(int id, string title, bool completed, CancellationToken cancellationToken = default)
     {
         if (_todos.TryGetValue(id, out var existing))
         {
-            var updated = existing with { Title = todoUpdate.Title, Completed = todoUpdate.Completed };
+            var updated = existing with { Title = title, Completed = completed };
 
             if (_todos.TryUpdate(id, updated, existing))
             {
