@@ -5,7 +5,27 @@ Accept: application/json
 
 ###
 
-GET {{TodoApi_HostAddress}}/weatherforecast/
+GET {{TodoApi_HostAddress}}/todos
 Accept: application/json
 
 ###
+
+POST {{TodoApi_HostAddress}}/todos
+Content-Type: application/json
+
+{ "title": "Buy milk" }
+
+###
+
+GET {{TodoApi_HostAddress}}/todos/1
+
+###
+
+PUT {{TodoApi_HostAddress}}/todos/1
+Content-Type: application/json
+
+{ "title": "Buy milk", "completed": true }
+
+###
+
+DELETE {{TodoApi_HostAddress}}/todos/1
