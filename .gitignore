@@ -28,3 +28,5 @@ artifacts/
 *.suo
 *.user
 *.userosscac
+## Local env
+.env
