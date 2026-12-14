@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using TodoApi.Data.Configurations;
 using TodoApi.Models;
 
 namespace TodoApi.Data;
@@ -7,13 +8,5 @@ public sealed class TodoDbContext(DbContextOptions<TodoDbContext> options) : DbC
 {
     public DbSet<Todo> Todos => Set<Todo>();
 
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
-    {
-        modelBuilder.Entity<Todo>(e =>
-        {
-            e.HasKey(t => t.Id);
-            e.Property(t => t.Id).ValueGeneratedOnAdd();
-            e.Property(t => t.Title).IsRequired().HasMaxLength(200);
-        });
-    }
+    protected override void OnModelCreating(ModelBuilder modelBuilder) => new TodoConfiguration().Configure(modelBuilder.Entity<Todo>());
 }
