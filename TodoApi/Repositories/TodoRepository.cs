@@ -20,15 +20,15 @@ public sealed class TodoRepository(TodoDbContext db) : ITodoRepository
         return todo;
     }
 
-    public async Task<Todo?> UpdateAsync(int id, string title, bool completed, CancellationToken cancellationToken = default)
+    public async Task<Todo?> UpdateAsync(int id, string? title, bool? completed, CancellationToken cancellationToken = default)
     {
         var updated = await db.Todos
             .Where(t => t.Id == id)
             .ExecuteUpdateAsync(s => s
-                .SetProperty(t => t.Title, title)
-                .SetProperty(t => t.Completed, completed), cancellationToken);
+                .SetProperty(t => t.Title, t => title ?? t.Title)
+                .SetProperty(t => t.Completed, t => completed ?? t.Completed), cancellationToken);
 
-        return updated == 0 ? null : new Todo(id, title, completed);
+        return updated == 0 ? null : await GetByIdAsync(id, cancellationToken);
     }
 
     public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default) =>

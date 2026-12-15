@@ -4,8 +4,8 @@ namespace TodoApi.Contracts.Todos;
 
 public record UpdateTodoRequest
 {
-    [Required, MaxLength(200)]
-    public required string Title { get; init; }
+    [MaxLength(200)]
+    public string? Title { get; init; }
 
-    public required bool Completed { get; init; }
+    public bool? Completed { get; init; }
 }
