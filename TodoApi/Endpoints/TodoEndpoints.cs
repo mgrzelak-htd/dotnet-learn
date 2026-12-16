@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Http.HttpResults;
 using TodoApi.Contracts.Todos;
 using TodoApi.Repositories;
 
@@ -12,25 +13,25 @@ public static class TodoEndpoints
         group.MapGet("/", async (ITodoRepository repo, CancellationToken ct) =>
             TypedResults.Ok((await repo.GetAllAsync(ct)).Select(TodoResponse.From)));
 
-        group.MapGet("/{id:int}", async (int id, ITodoRepository repo, CancellationToken ct) =>
+        group.MapGet("/{id:int}", async Task<Results<Ok<TodoResponse>, NotFound>> (int id, ITodoRepository repo, CancellationToken ct) =>
             await repo.GetByIdAsync(id, ct) is { } todo
-                ? Results.Ok(TodoResponse.From(todo))
-                : Results.NotFound())
+                ? TypedResults.Ok(TodoResponse.From(todo))
+                : TypedResults.NotFound())
             .WithName("GetTodoById");
 
         group.MapPost("/", async (CreateTodoRequest request, ITodoRepository repo, CancellationToken ct) =>
         {
             var todo = await repo.CreateAsync(request.Title, request.Completed, ct);
-            return Results.CreatedAtRoute("GetTodoById", new { id = todo.Id }, TodoResponse.From(todo));
+            return TypedResults.CreatedAtRoute(TodoResponse.From(todo), "GetTodoById", new { id = todo.Id });
         });
 
-        group.MapPut("/{id:int}", async (int id, UpdateTodoRequest request, ITodoRepository repo, CancellationToken ct) =>
+        group.MapPut("/{id:int}", async Task<Results<Ok<TodoResponse>, NotFound>> (int id, UpdateTodoRequest request, ITodoRepository repo, CancellationToken ct) =>
             await repo.UpdateAsync(id, request.Title, request.Completed, ct) is { } todo
-                ? Results.Ok(TodoResponse.From(todo))
-                : Results.NotFound());
+                ? TypedResults.Ok(TodoResponse.From(todo))
+                : TypedResults.NotFound());
 
-        group.MapDelete("/{id:int}", async (int id, ITodoRepository repo, CancellationToken ct) =>
-            await repo.DeleteAsync(id, ct) ? Results.NoContent() : Results.NotFound());
+        group.MapDelete("/{id:int}", async Task<Results<NoContent, NotFound>> (int id, ITodoRepository repo, CancellationToken ct) =>
+            await repo.DeleteAsync(id, ct) ? TypedResults.NoContent() : TypedResults.NotFound());
 
         return app;
     }
