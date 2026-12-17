@@ -33,3 +33,5 @@ var api = app.MapGroup(string.Empty).AddFluentValidationAutoValidation();
 api.MapTodoEndpoints();
 
 app.Run();
+
+public partial class Program;

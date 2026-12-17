@@ -1,4 +1,6 @@
 <Solution>
   <Project Path="HelloWorld/HelloWorld.csproj" />
+  <Project Path="TodoApi.IntegrationTests/TodoApi.IntegrationTests.csproj" />
+  <Project Path="TodoApi.UnitTests/TodoApi.UnitTests.csproj" />
   <Project Path="TodoApi/TodoApi.csproj" />
 </Solution>
