@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Http.HttpResults;
-using SharpGrip.FluentValidation.AutoValidation.Endpoints.Extensions;
 using TodoApi.Contracts.Todos;
 using TodoApi.Repositories;
 
@@ -9,7 +8,7 @@ public static class TodoEndpoints
 {
     public static IEndpointRouteBuilder MapTodoEndpoints(this IEndpointRouteBuilder app)
     {
-        var group = app.MapGroup("/todos").WithTags("Todos").AddFluentValidationAutoValidation();
+        var group = app.MapGroup("/todos").WithTags("Todos");
 
         group.MapGet("/", async (ITodoRepository repo, CancellationToken ct) =>
             TypedResults.Ok((await repo.GetAllAsync(ct)).Select(TodoResponse.From)));

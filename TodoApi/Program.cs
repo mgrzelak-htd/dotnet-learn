@@ -27,6 +27,9 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.MapTodoEndpoints();
+// every endpoint mapped on this group gets FluentValidation auto-validation
+var api = app.MapGroup(string.Empty).AddFluentValidationAutoValidation();
+
+api.MapTodoEndpoints();
 
 app.Run();
