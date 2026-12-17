@@ -8,26 +8,34 @@ public class UpdateTodoRequestValidatorTests
     private readonly UpdateTodoRequestValidator _validator = new();
 
     [Fact]
-    public void Only_title_passes()
+    public void Validate_OnlyTitle_PassesValidation()
     {
-        _validator.TestValidate(new UpdateTodoRequest { Title = "x" }).ShouldNotHaveAnyValidationErrors();
+        var result = _validator.TestValidate(new UpdateTodoRequest { Title = "x" });
+
+        result.ShouldNotHaveAnyValidationErrors();
     }
 
     [Fact]
-    public void Only_completed_passes()
+    public void Validate_OnlyCompleted_PassesValidation()
     {
-        _validator.TestValidate(new UpdateTodoRequest { Completed = true }).ShouldNotHaveAnyValidationErrors();
+        var result = _validator.TestValidate(new UpdateTodoRequest { Completed = true });
+
+        result.ShouldNotHaveAnyValidationErrors();
     }
 
     [Fact]
-    public void Empty_request_fails()
+    public void Validate_EmptyRequest_FailsValidation()
     {
-        _validator.TestValidate(new UpdateTodoRequest()).ShouldHaveValidationErrorFor(x => x.Title);
+        var result = _validator.TestValidate(new UpdateTodoRequest());
+
+        result.ShouldHaveValidationErrorFor(x => x.Title);
     }
 
     [Fact]
-    public void Blank_title_fails()
+    public void Validate_BlankTitle_FailsValidation()
     {
-        _validator.TestValidate(new UpdateTodoRequest { Title = "" }).ShouldHaveValidationErrorFor(x => x.Title);
+        var result = _validator.TestValidate(new UpdateTodoRequest { Title = "" });
+
+        result.ShouldHaveValidationErrorFor(x => x.Title);
     }
 }

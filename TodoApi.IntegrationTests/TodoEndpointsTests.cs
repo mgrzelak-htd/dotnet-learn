@@ -17,7 +17,7 @@ public class TodoEndpointsTests(TodoApiFactory factory) : IClassFixture<TodoApiF
     }
 
     [Fact]
-    public async Task Create_then_get_returns_the_todo()
+    public async Task CreateThenGet_ValidTitle_ReturnsCreatedTodo()
     {
         var created = await _client.PostAsJsonAsync("/todos", new { title = "Buy milk" }, TestContext.Current.CancellationToken);
 
@@ -30,7 +30,7 @@ public class TodoEndpointsTests(TodoApiFactory factory) : IClassFixture<TodoApiF
     }
 
     [Fact]
-    public async Task Create_with_empty_title_returns_400()
+    public async Task Create_EmptyTitle_ReturnsBadRequest()
     {
         var response = await _client.PostAsJsonAsync("/todos", new { title = "" }, TestContext.Current.CancellationToken);
 
@@ -38,7 +38,7 @@ public class TodoEndpointsTests(TodoApiFactory factory) : IClassFixture<TodoApiF
     }
 
     [Fact]
-    public async Task Get_unknown_id_returns_404()
+    public async Task GetById_UnknownId_ReturnsNotFound()
     {
         var response = await _client.GetAsync("/todos/999999", TestContext.Current.CancellationToken);
 
@@ -46,7 +46,7 @@ public class TodoEndpointsTests(TodoApiFactory factory) : IClassFixture<TodoApiF
     }
 
     [Fact]
-    public async Task Delete_removes_the_todo()
+    public async Task Delete_ExistingTodo_ReturnsNoContentAndRemovesTodo()
     {
         var created = await _client.PostAsJsonAsync("/todos", new { title = "x" }, TestContext.Current.CancellationToken);
         var todo = await created.Content.ReadFromJsonAsync<TodoResponse>(TestContext.Current.CancellationToken);
